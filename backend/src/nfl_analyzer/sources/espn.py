@@ -1,0 +1,97 @@
+from typing import Optional
+
+from nfl_analyzer.sources.base import (
+    DataSource,
+    DataType,
+    SourceConfig,
+    SourceRegistry,
+    SourceResult,
+    SourceType,
+)
+
+
+class ESPNSource(DataSource):
+    """Data source for ESPN."""
+
+    def __init__(self, config: Optional[SourceConfig] = None):
+        """Initialize ESPN source."""
+        if config is None:
+            config = SourceConfig(
+                source_type=SourceType.ESPN,
+                base_url="https://site.api.espn.com/apis/site/v2/sports/football/nfl",
+                rate_limit=10.0,
+            )
+        super().__init__(config)
+
+    async def fetch_teams(self) -> SourceResult:
+        """Fetch team data from ESPN."""
+        # Implementation placeholder
+        return SourceResult(
+            source=self.config.source_type,
+            data_type=DataType.TEAMS,
+            data=[],
+            success=False,
+            error="ESPN implementation pending",
+        )
+
+    async def fetch_players(self, team_id: Optional[str] = None) -> SourceResult:
+        """Fetch player data from ESPN."""
+        return SourceResult(
+            source=self.config.source_type,
+            data_type=DataType.PLAYERS,
+            data=[],
+            success=False,
+            error="ESPN implementation pending",
+        )
+
+    async def fetch_schedule(
+        self, season: int, week: Optional[int] = None
+    ) -> SourceResult:
+        """Fetch schedule data from ESPN."""
+        return SourceResult(
+            source=self.config.source_type,
+            data_type=DataType.SCHEDULES,
+            data=[],
+            success=False,
+            error="ESPN implementation pending",
+        )
+
+    async def fetch_game(
+        self, game_id: str, include_stats: bool = True
+    ) -> SourceResult:
+        """Fetch game data from ESPN."""
+        return SourceResult(
+            source=self.config.source_type,
+            data_type=DataType.GAMES,
+            data={},
+            success=False,
+            error="ESPN implementation pending",
+        )
+
+    async def fetch_team_stats(
+        self, team_id: str, season: int, week: Optional[int] = None
+    ) -> SourceResult:
+        """Fetch team statistics from ESPN."""
+        return SourceResult(
+            source=self.config.source_type,
+            data_type=DataType.STATISTICS,
+            data={},
+            success=False,
+            error="ESPN implementation pending",
+        )
+
+    async def fetch_player_stats(
+        self, player_id: str, season: int, week: Optional[int] = None
+    ) -> SourceResult:
+        """Fetch player statistics from ESPN."""
+        return SourceResult(
+            source=self.config.source_type,
+            data_type=DataType.STATISTICS,
+            data={},
+            success=False,
+            error="ESPN implementation pending",
+        )
+
+
+# Register the source
+SourceRegistry.register(SourceType.ESPN, ESPNSource)
